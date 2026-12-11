@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Товарная матрица · Инфопортал</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body class="matrix-page">
+  <header class="portal">
+    <div class="portal-inner">
+      <div class="portal-brand"><img src="./assets/brand.svg" alt="LEDMONSTER"><span>Инфопортал</span></div>
+      <nav class="portal-nav" aria-label="Разделы инфопортала">
+        <a href="./" aria-current="page"><i data-icon="table"></i><span>Товарная матрица</span></a>
+        <button data-action="archive"><i data-icon="archive"></i><span>Файловый архив</span></button>
+      </nav>
+      <span class="demo"><i data-icon="flask"></i> <span>Демонстрационный режим</span></span>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div class="page-title">
+        <h1>Товарная матрица</h1>
+        <div class="brands" id="brands" role="group" aria-label="Бренды"></div>
+        <select id="brand-select" aria-label="Бренд"></select>
+      </div>
+      <div class="page-actions">
+        <label class="search matrix-search"><i data-icon="search"></i><input id="query" type="search" aria-label="Поиск по наименованию или артикулу" placeholder="Название или артикул"></label>
+        <button class="button small" id="dashboard-button" data-action="dashboard" aria-controls="dashboard" aria-expanded="false"
+          aria-label="Дашборд готовности" title="Дашборд готовности"><i data-icon="gauge"></i><span>Дашборд</span></button>
+        <div class="filter-wrap">
+          <button class="button small" id="filters-button" data-action="filters" aria-controls="filters-panel" aria-expanded="false">
+            <i data-icon="filter"></i> Фильтры <span class="filter-count" id="filter-count" hidden></span>
+          </button>
+          <div class="toolbar-panel" id="filters-panel" role="region" aria-label="Фильтры товаров" hidden>
+            <div class="panel-heading"><strong>Фильтры товаров</strong><button class="text-button reset" data-action="reset" id="reset">Сбросить все</button></div>
+            <div class="filter-fields">
+              <div class="filter-selects" id="filter-selects"></div>
+              <label class="check-label"><input type="checkbox" id="missing"> Только с недостающими материалами</label>
+            </div>
+          </div>
+        </div>
+        <div class="column-wrap">
+          <button class="button small" id="columns-button" data-action="columns" aria-controls="columns-panel" aria-expanded="false"><i data-icon="columns"></i> Вид</button>
+          <div class="toolbar-panel" id="columns-panel" role="region" aria-label="Вид таблицы" hidden>
+            <div class="panel-heading"><strong>Вид таблицы</strong></div>
+            <div class="view-actions">
+              <label class="toolbar-field"><span>Группировка</span><select id="grouping">
+                <option value="series">По сериям</option>
+                <option value="category">По категориям</option>
+                <option value="none">Без группировки</option>
+              </select></label>
+              <label class="toolbar-field"><span>Сортировка</span><select id="sort">
+                <option value="">По умолчанию</option>
+                <option value="desc">Готовность ↓</option>
+                <option value="asc">Готовность ↑</option>
+              </select></label>
+              <button class="text-button" id="group-toggle" data-action="toggle-groups"><i data-icon="expand"></i><span id="group-toggle-label">Свернуть группы</span></button>
+            </div>
+            <div id="column-choices"></div>
+          </div>
+        </div>
+        <button class="button small" data-action="export" aria-label="Экспорт CSV"><i data-icon="download"></i><span><span class="export-label">Экспорт </span>CSV</span></button>
+        <button class="button small primary" data-action="add"><i data-icon="plus"></i> Добавить товар</button>
+      </div>
+    </div>
+
+    <section id="dashboard" class="overview" aria-labelledby="overview-title" hidden>
+      <h2 class="sr-only" id="overview-title">Готовность ассортимента</h2>
+      <div class="metrics" id="metrics"></div>
+      <button class="square summary-info" data-action="help" aria-label="Как считается готовность" title="Как считается готовность"><i data-icon="info"></i></button>
+    </section>
+
+    <section class="workspace" aria-label="Таблица товаров">
+      <div id="selection" class="selection" hidden></div>
+      <div id="table-scroll" class="table-scroll" tabindex="0" role="region" aria-label="Товарная матрица, прокручиваемая таблица">
+        <div class="pinned-caption" aria-hidden="true">Товары</div>
+        <table id="matrix" aria-label="Готовность товарных позиций"></table>
+        <div id="empty" class="empty" hidden><i data-icon="search"></i><strong>Товары не найдены</strong><p>Измените запрос или сбросьте фильтры.</p><button class="button" data-action="reset">Сбросить фильтры</button></div>
+      </div>
+      <div class="table-footer">
+        <span id="result-count" aria-live="polite"></span>
+        <div class="table-links" id="table-links" role="group" aria-label="Переход к колонкам"></div>
+        <div class="scroll-buttons">
+          <button class="square" data-action="scroll-left" aria-label="Прокрутить влево" title="Прокрутить влево"><i data-icon="left"></i></button>
+          <button class="square" data-action="scroll-right" aria-label="Прокрутить вправо" title="Прокрутить вправо"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </section>
+    <div class="page-footer">
+      <div id="legend" class="legend" aria-label="Статусы материалов"></div>
+      <span class="local-note"><i data-icon="checkCircle"></i> Изменения хранятся в этом браузере</span>
+    </div>
+  </main>
+  <dialog id="dialog" class="drawer" aria-labelledby="dialog-title">
+    <div id="drawer" class="drawer-layout"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
